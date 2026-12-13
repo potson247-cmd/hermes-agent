@@ -1373,6 +1373,8 @@ class GoalManager:
         self._state.blocker_verify_pending = False
         if reset_budget:
             self._state.turns_used = 0
+            for gate in self._state.gates:
+                gate.attempts = 0
         return self._save()
 
     def clear(self) -> None:
